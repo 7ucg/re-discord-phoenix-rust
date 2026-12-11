@@ -62,6 +62,13 @@ The package installs to `/opt/discord-phoenix` and adds `/usr/bin/discord-phoeni
 **Discord Phoenix** menu entry and an icon. It does not conflict with the official `discord` package.
 User data should go to `~/.config/discord/phoenix/`, as with the official install (not verified for the package).
 
+`packaging/build.sh all` builds both packages cleanly, and static checks (`rpm -K`/`-qlp`/`-qp`,
+`dpkg-deb --info`/`--contents`) confirm they are intact with sane metadata and file layout;
+`packaging/out/SHA256SUMS` is a stale leftover from an earlier run, not evidence of corruption, since
+`build.sh` does not regenerate it. Because `sudo` needs an interactive password in this environment, a
+real `dnf install`/`apt install` — and with it the postinst scripts, dependency resolution and on-disk
+placement — remains untested and should be checked manually before distributing the packages.
+
 Notes:
 
 - The default mode downloads everything from Discord's servers. `--local` and the packages use the
@@ -126,6 +133,8 @@ analysis docs.
 - Everything in `reconstructed/` is **reconstructed from disassembly, not original source code**.
   Uncertain parts are marked `ASSUMPTION`.
 - No tokens, cookies or account data are included. Values from local profiles appear only as key names.
+- Static dumps in `raw/` can be regenerated from a local install with `scripts/collect-raw.sh`; the
+  strace-based runtime capture still needs the manual throwaway-profile recipe in `runtime.md`.
 
 ## Legal
 
@@ -133,4 +142,5 @@ This is independent research for interoperability and documentation. It is not a
 endorsed by Discord Inc. "Discord" is a trademark of Discord Inc. Using the Phoenix client is subject
 to Discord's Terms of Service.
 
-The repository's own content is licensed under the [MIT License](LICENSE). Discord's software is not.
+The repository's own content is licensed under the [MIT License](LICENSE). Discord's software is not;
+see [NOTICE.md](NOTICE.md) for the exact scope.
