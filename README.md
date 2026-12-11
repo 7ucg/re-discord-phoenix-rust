@@ -81,7 +81,7 @@ Notes:
 | Shared core | Platform-neutral `crates/*` (client, gateway, http, state, voice) with traces of mobile, React Native, WASM and TUI targets |
 | Networking | rustls 0.23 with the platform verifier, **no certificate pinning**; QUIC through quinn; media/RTC with BoringSSL in `libdiscord_media_core.so` |
 | Gateway | `?encoding={etf\|json}&v=<n>&compress={zstd-stream\|zlib-stream}` |
-| Updater | Manifests from `updates.discord.com`, packages from `dl2.discordapp.net` (Brotli + bsdiff deltas), SHA-256 per file; Phoenix also has a signature check (algorithm not yet confirmed) |
+| Updater | Manifests from `updates.discord.com`, packages from `dl2.discordapp.net` (Brotli + bsdiff deltas); on Linux trusted on HTTPS + SHA-256 alone, by Phoenix's own account — a separate signed-manifest check exists only for the opt-in enterprise/testers "pinned update manifest" feature |
 | Processes | One Rust process (about 84 threads) with the media engine in-process; crash handler as a re-executed copy of the binary; CEF helpers only when needed |
 
 ## Repository layout
