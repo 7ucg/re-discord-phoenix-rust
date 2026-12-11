@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Discord Phoenix
+Comment=Native Discord client (Rust/GPUI)
+GenericName=Internet Messenger
+Exec=@EXEC@ --url -- %u
+Icon=discord-phoenix
+Type=Application
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;
+StartupWMClass=discord
