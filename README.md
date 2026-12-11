@@ -128,6 +128,9 @@ analysis docs.
 
 - Static analysis: strings and panic-location paths (the binary is stripped), `readelf`/`objdump`/`ldd`,
   and rizin with manually mapped segments, because a full analysis of 416 MB did not finish.
+- Smaller binaries (`/usr/share/discord/discord` launcher, `discord_media`) were fully decompiled with Ghidra 12.2
+  through [REA](https://github.com/morluto/rea) (`rea decompile-all <bin> --provider ghidra --output raw/rea/<name>`,
+  about 3 minutes each). The output stays in `raw/rea/` and is not committed.
 - Runtime: one logged-out start under `strace`, in an empty throw-away profile.
   **Not covered:** anything after login (gateway traffic, voice UDP). No MITM was attempted.
 - Everything in `reconstructed/` is **reconstructed from disassembly, not original source code**.

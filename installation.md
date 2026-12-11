@@ -128,7 +128,7 @@ Note: folder names under `store/`, `accounts/`, `media/accounts/` are account ID
 From strings + `updater_launcher.log`:
 1. Config root: `$DISCORD_USER_DATA_DIR` → otherwise `$XDG_CONFIG_HOME/discord` → otherwise `$HOME/.config/discord` („neither HOME nor XDG_CONFIG_HOME is set“).
 2. Reads `/usr/share/discord/launcher.conf` (channel/executable/version).
-3. Distribution: CLI `--distribution=<app|phoenix>` takes precedence (assumption, order not disassembled), otherwise `launcher_settings.toml` → `distribution`. Channels: `stable|canary|ptb|development`.
+3. Distribution: CLI `--distribution=<app|phoenix>` takes precedence — confirmed in Ghidra pseudocode via REA: when it is set, `launcher_settings.toml` is not read at all (ARCHITECTURE.md §7.7); otherwise `launcher_settings.toml` → `distribution`. Channels: `stable|canary|ptb|development`.
 4. Candidate selection per distribution: `install-state/<dist>.toml` (`next = "<version>"`) vs. legacy launch symlink `~/.config/discord/Discord`. Log reasons: `install-state newer`, `no legacy pointer`, `launch symlink newer/missing/unusable`, `install-state missing/unusable`, `equal last-write times`, fallback `directory scan`. Result e.g. `selected …/phoenix-2.0.101321/Discord from install-state: no legacy pointer`.
 5. No usable host → starts `/usr/share/discord/updater_bootstrap` („Bootstrap installed no usable host“); fallback „no usable app to fall back to“.
 6. Sets env `DISCORD_LAUNCHER_PATH`, `DISCORD_LAUNCHER_INVOKED_AT_MS` and execs the host. Staging directory: `.__discord_updater_host_install_staging`.

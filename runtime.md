@@ -117,6 +117,6 @@ DNS via systemd-resolved Varlink (`/run/systemd/resolve/io.systemd.Resolve`) or 
 - Assessment: **no pinning detectable**; trust = system CA store (or `SSL_CERT_FILE`). A MITM with a locally trusted CA would be technically possible **(A, not tested)**. The CEF part (if loaded) has its own Chromium stack.
 
 ## Open points
-- Gateway query (`v`, `encoding`) only indirect; confirmable via TLS keylog/proxy (not done).
-- CEF start condition and `discord_media` out-of-process mode ("oop-media exposure") not triggered.
+- Gateway query: static defaults `encoding=json&v=9&compress=zstd-stream` (ARCHITECTURE.md §7.1); not confirmed via TLS keylog/proxy.
+- `discord_media` out-of-process mode not triggered. It is selected by `LIBDISCORD_MEDIA_MODE=oop|in_process|linked`, otherwise by an experiment value ("oop-media exposure"), see ARCHITECTURE.md §7.4. To observe it, rerun the capture with `LIBDISCORD_MEDIA_MODE=oop`. CEF start condition still open.
 - `blocked_domains.bin` format not decoded.
